@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MHS Platform - Gestion d'Entreprise & Appels d'Offres</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- 1. BARRE LATÉRALE GAUCHE -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">M</div>
+        <div class="brand-info">
+          <h2>MHS Platform</h2>
+          <p>Morocco Healthcare Supplier</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="#" class="menu-item active" data-section="accueil">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Tableau de bord
+        </a>
+        <a href="#" class="menu-item" data-section="utilisateurs">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          Utilisateurs
+        </a>
+        <a href="#" class="menu-item" data-section="fournisseurs">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          Ajouter Fournisseur
+        </a>
+        <a href="#" class="menu-item" data-section="appels-offre">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Appels d'offre
+        </a>
+        <a href="#" class="menu-item" data-section="produit">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+          Produit
+        </a>
+        <a href="#" class="menu-item" data-section="resultats">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
+          </svg>
+          Résultats
+        </a>
+        <a href="#" class="menu-item" data-section="achats-ventes">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          Achats/Ventes
+        </a>
+        <a href="#" class="menu-item" data-section="stock">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+          Stock
+        </a>
+        <a href="#" class="menu-item" data-section="catalogue-mhs">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+          Catalogue MHS
+        </a>
+        <a href="#" class="menu-item" data-section="memoire-ia">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+          Mémoire IA
+        </a>
+        <a href="#" class="menu-item" data-section="parametres">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Paramètres
+        </a>
+
+      </nav>
+
+      <!-- Profil de l'administrateur connecté -->
+      <div class="sidebar-profile">
+        <div class="profile-avatar" id="active-user-avatar">MA</div>
+        <div class="profile-info">
+          <h4 id="active-user-name">Meriem Abbassi</h4>
+          <p id="active-user-role">Administrateur</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. CONTENU DE L'APPLICATION -->
+    <main class="main-content">
+      <div class="central-pane">
+        
+        <!-- SECTION 1: ACCUEIL (SUBIME ET ENRICHIE AVEC IMAGES) -->
+        <section id="section-accueil" class="content-section active">
+          <div class="pane-header">
+            <div class="pane-title-area">
+              <h1>Tableau de bord MHS</h1>
+              <p>MHS — Morocco Healthcare Supplier Platform</p>
+            </div>
+            <button class="btn-primary" onclick="document.getElementById('login-modal').style.display='flex'">
+              Se connecter
+            </button>
+          </div>
+
+          <!-- Menu Horizontal Accueil (Exact style Image) -->
+          <div class="horizontal-menu">
+            <button class="h-menu-item active" data-tab="acc-presentation">Accueil</button>
+            <button class="h-menu-item" data-tab="acc-apropos">À propos</button>
+            <button class="h-menu-item" data-tab="acc-contact">Contact</button>
+          </div>
+
+          <!-- Sous-section Présentation -->
+          <div id="tab-content-acc-presentation" class="tab-sub-content active">
+            
+            <!-- Hero Banner visuel avec Image générée -->
+            <div class="visual-hero-banner" style="background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(2, 132, 199, 0.75)), url('./assets/mhs_hero.jpg');">
+              <div class="hero-text-content">
+                <span class="hero-badge">Leader Marocain Équipements Médicaux</span>
+                <h2>Morocco Healthcare Supplier</h2>
+                <p>Distribution d'équipements chirurgicaux, dispositifs de réanimation, consommables stériles et système d'intelligence décisionnelle pour marchés publics.</p>
+                <div class="hero-actions">
+                  <button class="btn-hero-primary" onclick="document.querySelector('[data-section=\'appels-offre\']').click()">Explorer les Appels d'Offres</button>
+                  <button class="btn-hero-secondary" onclick="document.querySelector('[data-section=\'produit\']').click()">Catalogue Produits</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Grille de métriques clés -->
+            <div class="home-metrics-grid">
+              <div class="metric-card">
+                <div class="metric-number">100%</div>
+                <div class="metric-label">Couverture Régionale Maroc</div>
+                <p>CHU, Hôpitaux Militaires & Privés</p>
+              </div>
+              <div class="metric-card">
+                <div class="metric-number">24/7</div>
+                <div class="metric-label">Veille Marchespublics.gov.ma</div>
+                <p>Analyse & Scoring sémantique IA</p>
+              </div>
+              <div class="metric-card">
+                <div class="metric-number">+500</div>
+                <div class="metric-label">Références Matériels & Dispositifs</div>
+                <p>Bloc, Radiologie, Stérilisation, SIH</p>
+              </div>
+              <div class="metric-card">
+                <div class="metric-number">48.4%</div>
+                <div class="metric-label">Taux de Réussite Marchés</div>
+                <p>Volume d'affaires supérieur à 6.2M MAD</p>
+              </div>
+            </div>
+
+            <!-- Grille de cartes d'activités avec seconde image -->
+            <div class="company-visual-grid">
+              <div class="company-visual-card">
+                <div class="card-img-wrapper">
+                  <img src="./assets/medical_warehouse.jpg" alt="Entrepôt Médical MHS">
+                </div>
+                <div class="card-body">
+                  <h3>Logistique & Stock Centralisé</h3>
+                  <p>Gestion en temps réel des stocks de consommables stériles, équipements de bloc opératoire et réactifs de laboratoire avec traçabilité par lot et numéro de série.</p>
+                </div>
+              </div>
+
+              <div class="company-visual-card">
+                <div class="card-img-wrapper" style="background: linear-gradient(135deg, #0284c7, #0f172a); display: flex; align-items: center; justify-content: center; color: white;">
+                  <svg style="width: 64px; height: 64px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
+                  </svg>
+                </div>
+                <div class="card-body">
+                  <h3>Moteur d'Analyse des AO</h3>
+                  <p>Détection automatique des appels d'offres publics et privés, scoring sémantique de similarité avec notre catalogue et affectation intelligente aux commerciaux.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Sous-section À propos -->
+          <div id="tab-content-acc-apropos" class="tab-sub-content">
+            <div class="info-card">
+              <div class="info-card-title">Présentation générale de l'entreprise</div>
+              <p style="line-height: 1.6; font-size: 14px; margin-bottom: 16px;">
+                Fondée à Casablanca, <strong>Morocco Healthcare Supplier (MHS)</strong> est une entreprise marocaine de premier plan, spécialisée dans l'importation et la distribution nationale de matériel médico-technique de pointe.
+              </p>
+            </div>
+          </div>
+
+          <!-- Sous-section Contact -->
+          <div id="tab-content-acc-contact" class="tab-sub-content">
+            <div class="dashboard-row">
+              <div class="info-card">
+                <div class="info-card-title">Envoyer un message au support interne</div>
+                <form id="contact-form">
+                  <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Sujet</label>
+                    <input type="text" placeholder="ex: Demande de support..." required>
+                  </div>
+                  <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Message</label>
+                    <textarea rows="4" placeholder="Saisissez votre demande..." required></textarea>
+                  </div>
+                  <button type="submit" class="btn-primary">Envoyer le message</button>
+                </form>
+              </div>
+
+              <div class="info-card">
+                <div class="info-card-title">Coordonnées du siège social</div>
+                <div class="info-cell" style="margin-bottom: 12px;">
+                  <label>Adresse</label>
+                  <span>145, Boulevard Abdelmoumen, Résidence Al-Aim, 4ème étage, Casablanca, Maroc</span>
+                </div>
+                <div class="info-cell" style="margin-bottom: 12px;">
+                  <label>Téléphone</label>
+                  <span>+212 (0) 522 45 87 90</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: UTILISATEURS -->
+        <section id="section-utilisateurs" class="content-section">
+          <div class="pane-header">
+            <div class="pane-title-area">
+              <h1>Gestion des Collaborateurs & Habilitations</h1>
+              <p>Gestion des profils et attribution des rôles d'entreprise</p>
+            </div>
+          </div>
+
+          <div class="horizontal-menu">
+            <button class="h-menu-item active" data-tab="users-list">Liste des utilisateurs</button>
+            <button class="h-menu-item" data-tab="users-add" id="tab-btn-user-add">Ajouter un utilisateur</button>
+          </div>
+
+          <div id="tab-content-users-list" class="tab-sub-content active">
+            <div class="table-container">
+              <table class="ao-table">
+                <thead>
+                  <tr>
+                    <th>Avatar</th>
+                    <th>Nom Complet</th>
+                    <th>Email Professionnel</th>
+                    <th>Rôle Habilité</th>
+                    <th>Statut Profil</th>
+                    <th>Affectation active</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-content-users-add" class="tab-sub-content">
+            <div class="modern-form-card" style="max-width: 650px;">
+              <div class="form-card-header" id="user-form-title">Créer un nouveau profil</div>
+              <form id="user-form">
+                <input type="hidden" id="edit-user-id">
+                <div class="form-group" style="margin-bottom: 14px;">
+                  <label for="user-name">NOM COMPLET DU COLLABORATEUR</label>
+                  <input type="text" id="user-name" placeholder="ex: Meriem Abbassi" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 14px;">
+                  <label for="user-email">EMAIL PROFESSIONNEL</label>
+                  <input type="email" id="user-email" placeholder="nom@mhs.ma" required>
+                </div>
+                <div class="form-grid" style="margin-bottom: 18px;">
+                  <div class="form-group">
+                    <label for="user-role">RÔLE DANS LA PLATEFORME</label>
+                    <select id="user-role">
+                      <option value="Administrateur">Administrateur</option>
+                      <option value="Intervenant">Intervenant</option>
+                      <option value="Client">Client</option>
+                      <option value="Responsable RH">Responsable RH</option>
+                      <option value="Directeur">Directeur</option>
+                      <option value="Collaborateur">Collaborateur</option>
+                      <option value="Manager">Manager</option>
+                      <option value="Directeur financier">Directeur financier</option>
+                      <option value="Responsable Magasin">Responsable Magasin</option>
+                      <option value="Assistant Logistique">Assistant Logistique</option>
+                      <option value="Responsable Logistique">Responsable Logistique</option>
+                      <option value="Resp SAV">Resp SAV</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="user-dispo">DISPONIBILITÉ AFFECTATION</label>
+                    <select id="user-dispo">
+                      <option value="true">Disponible (Actif)</option>
+                      <option value="false">Non disponible (Inactif / Congé)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group" id="admin-pass-field" style="margin-bottom: 18px; display:none;">
+                  <label for="user-pass">MOT DE PASSE ADMINISTRATEUR</label>
+                  <input type="password" id="user-pass" placeholder="Saisir le mot de passe">
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn-secondary" id="btn-cancel-user-form" style="margin-right: 10px;">Annuler</button>
+                  <button type="submit" class="btn-primary" id="btn-submit-user-form">Enregistrer le collaborateur</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION FOURNISSEURS -->
+        <section id="section-fournisseurs" class="content-section">
+          <div class="pane-header">
+            <div class="pane-title-area">
+              <h1>Gestion des Fournisseurs</h1>
+              <p>Répertoire centralisé et partenariats matériels médico-techniques</p>
+            </div>
+          </div>
+
+          <div class="horizontal-menu">
+            <button class="h-menu-item active" data-tab="sup-list">Liste des fournisseurs</button>
+            <button class="h-menu-item" data-tab="sup-add" id="tab-btn-sup-add">Ajouter fournisseur</button>
+          </div>
+
+          <div id="tab-content-sup-list" class="tab-sub-content active">
+            <div class="table-container">
+              <table class="ao-table">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Nom / Raison Sociale</th>
+                    <th>Email Contact</th>
+                    <th>Téléphone</th>
+                    <th>Adresse Siège</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="suppliers-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-content-sup-add" class="tab-sub-content">
+            <div class="modern-form-card" style="max-width: 600px;">
+              <div class="form-card-header">Nouveau Fournisseur Partenaire</div>
+              <form id="supplier-form">
+                <div class="form-group" style="margin-bottom: 14px;">
+                  <label>CODE FOURNISSEUR</label>
+                  <input type="text" id="sup-code" placeholder="ex: FR-MT05" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 14px;">
+                  <label>NOM DU FOURNISSEUR</label>
+                  <input type="text" id="sup-nom" placeholder="ex: MedTech Maroc SARL" required>
+                </div>
+                <div class="form-grid" style="margin-bottom: 14px;">
+                  <div class="form-group">
+                    <label>EMAIL CONTACT</label>
+                    <input type="email" id="sup-email" placeholder="contact@fournisseur.ma" required>
+                  </div>
+                  <div class="form-group">
+                    <label>TÉLÉPHONE</label>
+                    <input type="text" id="sup-phone" placeholder="+212 522 00 00 00" required>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 18px;">
+                  <label>ADRESSE DU SIÈGE</label>
+                  <input type="text" id="sup-adresse" placeholder="Ville, Zone Industrielle..." required>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary">Enregistrer le Fournisseur</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: APPELS D'OFFRE -->
+        <section id="section-appels-offre" class="content-section">
+          <div class="pane-header">
+            <div class="pane-title-area">
+              <h1>Suivi des Appels d'Offres</h1>
+              <p>Moteur d'importation et d'évaluation sémantique automatique</p>
+            </div>
+          </div>
+
+          <div class="horizontal-menu">
+            <button class="h-menu-item active" data-tab="ao-list">Liste des appels d'offres</button>
+            <button class="h-menu-item" data-tab="ao-fav">★ Favoris</button>
+            <button class="h-menu-item" data-tab="ao-rec">🕒 Récemment vus</button>
+            <button class="h-menu-item" data-tab="ao-details" id="tab-btn-ao-details">Détails de l'AO</button>
+            <button class="h-menu-item" data-tab="ao-files" id="tab-btn-ao-files">Fichiers attachés</button>
+            <button class="h-menu-item tab-btn-ai" data-tab="ao-agent" id="tab-btn-ao-agent">🤖 Générer la réponse</button>
+            <button class="h-menu-item" data-tab="ao-workflow" id="tab-btn-ao-workflow">Workflow</button>
+          </div>
+
+          <div id="tab-content-ao-list" class="tab-sub-content active">
+            <div class="filter-card">
+              <div class="filters-grid">
+                <div class="filter-group">
+                  <label for="filter-search">Recherche par Objet</label>
+                  <input type="text" id="filter-search" placeholder="Mot-clé dans l'objet...">
+                </div>
+                <div class="filter-group">
+                  <label for="filter-cat">Catégorisation</label>
+                  <select id="filter-cat"><option value="Toutes">Toutes</option></select>
+                </div>
+                <div class="filter-group">
+                  <label for="filter-secteur">Secteur Marché</label>
+                  <select id="filter-secteur">
+                    <option value="Tous">Tous les secteurs</option>
+                    <option value="Public">Secteur Public (Ministère/CHU)</option>
+                    <option value="Privé">Secteur Privé (Clinique/Akdital)</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label for="filter-mo">Maître d'ouvrage / Établissement</label>
+                  <select id="filter-mo"><option value="Tous">Tous</option></select>
+                </div>
+                <div class="filter-group">
+                  <label for="filter-date-du">Du</label>
+                  <input type="date" id="filter-date-du">
+                </div>
+                <div class="filter-group">
+                  <label for="filter-date-au">Au</label>
+                  <input type="date" id="filter-date-au">
+                </div>
+                <button class="btn-filter" id="btn-filter-submit">Filtrer</button>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <div class="table-header-info">Total : <span id="tenders-count">8 appels d'offre</span></div>
+              <table class="ao-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px; text-align: center;">★</th>
+                    <th>Objet / Marché</th>
+                    <th>Maître d'ouvrage</th>
+                    <th>Date limite</th>
+                    <th>Catégorisation</th>
+                    <th>Score</th>
+                    <th>Priorité</th>
+                    <th>Commercial Affecté</th>
+                  </tr>
+                </thead>
+                <tbody id="tenders-table-body"></tbody>
+              </table>
+              <div class="pagination-container" id="ao-pagination" style="display:flex; justify-content:center; gap:8px; margin-top:16px;"></div>
+            </div>
+          </div>
+
+          <div id="tab-content-ao-fav" class="tab-sub-content">
+            <div class="table-container">
+              <div class="table-header-info">Appels d'offres enregistrés dans vos <strong>Favoris</strong></div>
+              <table class="ao-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px; text-align: center;">★</th>
+                    <th>Objet / Marché</th>
+                    <th>Maître d'ouvrage</th>
+                    <th>Date limite</th>
+                    <th>Catégorisation</th>
+                    <th>Score</th>
+                    <th>Priorité</th>
+                    <th>Commercial Affecté</th>
+                  </tr>
+                </thead>
+                <tbody id="tenders-fav-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-content-ao-rec" class="tab-sub-content">
+            <div class="table-container">
+              <div class="table-header-info">Appels d'offres consultés <strong>récemment</strong></div>
+              <table class="ao-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px; text-align: center;">★</th>
+                    <th>Objet / Marché</th>
+                    <th>Maître d'ouvrage</th>
+                    <th>Date limite</th>
+                    <th>Catégorisation</th>
+                    <th>Score</th>
+                    <th>Priorité</th>
+                    <th>Commercial Affecté</th>
+                  </tr>
+                </thead>
+                <tbody id="tenders-rec-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-content-ao-details" class="tab-sub-content"></div>
+          <div id="tab-content-ao-lots" class="tab-sub-content"></div>
+          <div id="tab-content-ao-files" class="tab-sub-content">
+            <div class="upload-zone" id="drop-zone">
+              <div class="upload-text">Glissez vos fichiers ici ou</div>
+              <button class="btn-upload" onclick="document.getElementById('file-input').click()">Téléverser un document</button>
+              <input type="file" id="file-input" style="display: none;">
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Documents du dossier technique</div>
+              <div class="file-list" id="uploaded-files-list"></div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB: AGENT IA "GÉNÉRER LA RÉPONSE" WITH STEPPER -->
+          <div id="tab-content-ao-agent" class="tab-sub-content">
+            <div class="agent-header-banner">
+              <div class="agent-title-group">
+                <h3 style="margin: 0; font-size: 18px; color: var(--primary);">🤖 Agent IA Métier MHS - Assistant de Réponse Spécialisé</h3>
+                <p class="text-sm text-muted" style="margin: 4px 0 0 0;">Traitement intelligent du DCE, analyse CPS, conformité catalogue MHS et génération d'offre.</p>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button class="btn-primary btn-ai-pulse" id="btn-run-full-agent" style="height: 42px; padding: 0 20px;">
+                  ⚡ Lancer l'Analyse Automatique
+                </button>
+                <button class="btn-secondary" id="btn-download-pdf-response" style="height: 42px; padding: 0 16px; display:none; background:#0284c7; color:white; border:none; font-weight:600; border-radius:6px; cursor:pointer;" onclick="downloadAgentPdfResponse()">
+                  📥 Télécharger la Réponse (PDF)
+                </button>
+              </div>
+            </div>
+
+            <!-- STEPPER COMPONENT -->
+            <div class="agent-stepper" style="margin-top: 16px;">
+              <div class="stepper-step active" data-agent-step="1">
+                <div class="step-icon">📂</div>
+                <div class="step-info">
+                  <span class="step-title">DCE & Fichiers</span>
+                  <span class="step-desc">Reconnaissance Auto CPS</span>
+                </div>
+              </div>
+              <div class="stepper-line"></div>
+              <div class="stepper-step" data-agent-step="2">
+                <div class="step-icon">🧩</div>
+                <div class="step-info">
+                  <span class="step-title">Extraction CPS</span>
+                  <span class="step-desc">Découpage par Articles</span>
+                </div>
+              </div>
+              <div class="stepper-line"></div>
+              <div class="stepper-step" data-agent-step="3">
+                <div class="step-icon">📑</div>
+                <div class="step-info">
+                  <span class="step-title">Conformité RAG</span>
+                  <span class="step-desc">Match Catalogue MHS</span>
+                </div>
+              </div>
+              <div class="stepper-line"></div>
+              <div class="stepper-step" data-agent-step="4">
+                <div class="step-icon">✍️</div>
+                <div class="step-info">
+                  <span class="step-title">Proposition & Validation</span>
+                  <span class="step-desc">Ingénieur Biomédical</span>
+                </div>
+              </div>
+              <div class="stepper-line"></div>
+              <div class="stepper-step" data-agent-step="5">
+                <div class="step-icon">🧠</div>
+                <div class="step-info">
+                  <span class="step-title">Mémoire IA</span>
+                  <span class="step-desc">Apprentissage Continu</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP PANES CONTAINER -->
+            <div class="agent-step-content-container" style="margin-top: 20px;">
+              
+              <!-- STEP 1: DCE & RECONNAISSANCE FICHIERS -->
+              <div class="agent-step-pane active" id="agent-pane-1">
+                <div class="info-card">
+                  <div class="info-card-title">📂 Étape 1 : Téléversement du DCE et Reconnaissance Automatique</div>
+                  <p class="text-sm text-muted">L'agent analyse l'ensemble des fichiers du dossier pour identifier le document <strong>CPS</strong>.</p>
+                  
+                  <div class="dce-upload-box" id="dce-drop-zone" style="margin-top: 16px; text-align: center; border: 2px dashed #cbd5e1; padding: 24px; border-radius: 8px;">
+                    <input type="file" id="dce-file-input" multiple style="display: none;">
+                    <div style="font-size: 36px;">📄</div>
+                    <h4 style="margin: 8px 0 4px 0;">Glissez-déposez le dossier DCE ou téléversez les fichiers</h4>
+                    <p class="text-xs text-muted">Formats acceptés: .pdf, .docx, .doc, .xlsx (Avis, RC, CPS, BPU, AE)</p>
+                    <button class="btn-filter" style="margin-top: 12px;" onclick="document.getElementById('dce-file-input').click()">Parcourir les fichiers</button>
+                  </div>
+
+                  <div class="detected-dce-tree" style="margin-top: 20px;">
+                    <h4>Fichiers du DCE détectés :</h4>
+                    <div class="dce-files-badges-list" id="dce-files-list" style="margin-top: 10px;">
+                      <!-- Dynamic badges -->
+                    </div>
+                  </div>
+
+                  <div style="margin-top: 20px; text-align: right;">
+                    <button class="btn-primary" onclick="switchAgentStep(2)">Étape suivante : Extraction CPS ➔</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 2: EXTRACTION & ARTICLES CPS -->
+              <div class="agent-step-pane" id="agent-pane-2">
+                <div class="info-card">
+                  <div class="info-card-title">🧩 Étape 2 : Lecture et Découpage Intelligent du CPS</div>
+                  <p class="text-sm text-muted">Le document CPS est extrait et segmenté par articles techniques pour l'analyse IA.</p>
+                  
+                  <div class="cps-detection-alert" style="background: #e0f2fe; padding: 12px 16px; border-radius: 6px; border-left: 4px solid #0284c7; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+                    <span>Fichier CPS actif : <strong id="agent-active-cps-filename">CPS_Document.pdf</strong></span>
+                    <span class="badge badge-success" id="agent-cps-status-badge">CPS Détecté</span>
+                  </div>
+
+                  <div class="cps-articles-container" id="agent-cps-articles-list">
+                    <!-- Dynamic Articles -->
+                    <div class="text-muted" style="padding: 20px; text-align: center;">Aucun article extrait pour le moment. Cliquez sur "Lancer l'Analyse Automatique".</div>
+                  </div>
+
+                  <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+                    <button class="btn-filter" onclick="switchAgentStep(1)">⬅ Étape précédente</button>
+                    <button class="btn-primary" onclick="switchAgentStep(3)">Étape suivante : Conformité RAG ➔</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 3: TABLEAU DE CONFORMITÉ TECHNIQUE (RAG VS CATALOGUE MHS) -->
+              <div class="agent-step-pane" id="agent-pane-3">
+                <div class="info-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="info-card-title">📑 Étape 3 : Tableau de Conformité Technique RAG</div>
+                    <span class="badge" style="background: #e0f2fe; color: #0369a1; padding: 4px 10px; font-weight: 600;" id="agent-detected-equipment-badge">Équipement MHS : En cours...</span>
+                  </div>
+                  <p class="text-sm text-muted">L'agent compare chaque exigence du CPS avec les brochures et spécifications techniques du catalogue MHS.</p>
+
+                  <div class="table-container" style="margin-top: 16px;">
+                    <table class="ao-table" id="agent-compliance-table">
+                      <thead>
+                        <tr>
+                          <th style="width: 30%;">Spécifications techniques exigées par le CPS</th>
+                          <th style="width: 38%;">Réponse / conformité</th>
+                          <th style="width: 22%;">Document source</th>
+                          <th style="width: 10%;">Page</th>
+                        </tr>
+                      </thead>
+                      <tbody id="agent-compliance-tbody">
+                        <!-- Dynamic compliance rows -->
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+                    <button class="btn-filter" onclick="switchAgentStep(2)">⬅ Étape précédente</button>
+                    <button class="btn-primary" onclick="switchAgentStep(4)">Étape suivante : Proposition & Validation ➔</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 4: PROPOSITION COMMERCIAL & VALIDATION INGÉNIEUR -->
+              <div class="agent-step-pane" id="agent-pane-4">
+                <div class="info-card">
+                  <div class="info-card-title">✍️ Étape 4 : Rédaction de l'Offre & Validation par l'Ingénieur</div>
+                  <p class="text-sm text-muted">Révisez et validez la proposition technique rédigée par l'agent avant finalisation du dossier.</p>
+
+                  <div style="margin-top: 16px;">
+                    <label style="font-weight: 600; margin-bottom: 6px; display: block;">Proposition Technico-Commerciale MHS (Générée par l'Agent IA) :</label>
+                    <textarea id="agent-commercial-pitch-editor" style="width: 100%; height: 180px; padding: 12px; border-radius: 6px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 13px;"></textarea>
+                  </div>
+
+                  <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 16px;">
+                    <h4 style="margin: 0 0 4px 0;">Statut de Validation de la Fiche Technique :</h4>
+                    <p class="text-sm text-muted" id="agent-validation-summary-text" style="margin: 0 0 12px 0;">Toutes les clauses sont analysées. Vous pouvez corriger ou valider chaque clause.</p>
+                    <button class="btn-primary" id="btn-finalize-agent-response" style="width: 100%; height: 42px; background: #16a34a; font-size: 14px;">
+                      ✓ Valider la Fiche Technique & Finaliser la Réponse AO
+                    </button>
+                    <button class="btn-primary" id="btn-download-pdf-step4" style="width: 100%; height: 42px; background: #0284c7; font-size: 14px; margin-top: 10px; display: none;" onclick="downloadAgentPdfResponse()">
+                      📥 Télécharger la Fiche Descriptive Validée (PDF)
+                    </button>
+                  </div>
+
+                  <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+                    <button class="btn-filter" onclick="switchAgentStep(3)">⬅ Étape précédente</button>
+                    <button class="btn-primary" onclick="switchAgentStep(5)">Étape suivante : Apprentissage IA ➔</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 5: MÉMOIRE & APPRENTISSAGE CONTINU -->
+              <div class="agent-step-pane" id="agent-pane-5">
+                <div class="info-card">
+                  <div class="info-card-title">🧠 Étape 5 : Mémoire et Apprentissage Continu d'Entreprise</div>
+                  <p class="text-sm text-muted">Chaque réponse validée par les ingénieurs MHS enrichit la mémoire de l'agent pour affiner les prochains appels d'offres.</p>
+
+                  <div class="memory-log-list" id="agent-memory-log-list" style="margin-top: 16px;">
+                    <!-- Dynamic memory entries -->
+                  </div>
+
+                  <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+                    <button class="btn-filter" onclick="switchAgentStep(4)">⬅ Étape précédente</button>
+                    <button class="btn-primary" onclick="document.querySelector('[data-tab=\'ao-list\']').click()">Terminer</button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+        </section>
+
+        <!-- SECTION 4: PRODUIT -->
+        <section id="section-produit" class="content-section">
+          <div class="pane-header">
+            <div class="pane-title-area">
+              <h1>Catalogue Produit & Gestion des Références</h1>
+              <p>Gestion complète des produits, traçabilité et importations PDF/Excel</p>
+            </div>
+          </div>
+
+          <div class="horizontal-menu">
+            <button class="h-menu-item active" data-tab="prd-list">Liste de tous les produits</button>
+            <button class="h-menu-item" data-tab="prd-add" id="tab-btn-prd-add">+ Ajouter produit</button>
+            <button class="h-menu-item" data-tab="prd-import">Importer produit (PDF/Excel)</button>
+          </div>
+
+          <div id="tab-content-prd-list" class="tab-sub-content active">
+            <div class="filter-card" style="padding: 12px 18px; margin-bottom: 16px;">
+              <div class="filters-grid" style="grid-template-columns: repeat(3, 1fr) auto; gap: 12px; align-items: flex-end;">
+                <div class="filter-group">
+                  <label>Filtrer par Catégorie</label>
+                  <select id="prd-filter-cat" class="table-select">
+                    <option value="Toutes">Toutes les catégories</option>
+                    <option value="automatisation pharmacie">automatisation pharmacie</option>
+                    <option value="blocs operatoires/neomatologie/reanimation">blocs operatoires/neomatologie/reanimation</option>
+                    <option value="radiologie">radiologie</option>
+                    <option value="systeme d'information hospitalier">systeme d'information hospitalier</option>
+                    <option value="simulation en sante">simulation en sante</option>
+                    <option value="sterillisation">sterillisation</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label>Filtrer par Type</label>
+                  <select id="prd-filter-type" class="table-select">
+                    <option value="Tous">Tous les types</option>
+                    <option value="ÉCHANTILLONS PR ENREGISTREMENT">ÉCHANTILLONS PR ENREGISTREMENT</option>
+                    <option value="EQUIPEMENT">EQUIPEMENT</option>
+                    <option value="OUTILLAGE">OUTILLAGE</option>
+                    <option value="PIECE DE RECHANGE">PIECE DE RECHANGE</option>
+                    <option value="Accessoire">Accessoire</option>
+                    <option value="Consommable">Consommable</option>
+                    <option value="Demo">Demo</option>
+                    <option value="Licence">Licence</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label>Recherche par référence / désignation</label>
+                  <input type="text" id="prd-search-input" placeholder="ex: REF-RESP-01 ou Respirateur...">
+                </div>
+                <button class="btn-filter" id="btn-prd-filter" style="height: 36px;">Filtrer</button>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="ao-table">
+                <thead>
+                  <tr>
+                    <th>Référence</th>
+                    <th>Désignation</th>
+                    <th>Type</th>
+                    <th>Catégorie</th>
+                    <th>Fournisseur</th>
+                    <th>Prix unitaire</th>
+                    <th>Désignation Tech / Comm</th>
+                    <th>Magasin</th>
+                    <th>Traçabilité</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="products-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-content-prd-add" class="tab-sub-content">
+            <div class="modern-form-card" style="max-width: 900px; margin: 0 auto;">
+              <div class="form-card-header">Fiche d'identification du produit</div>
+              <form id="full-product-form">
+                <input type="hidden" id="edit-prod-id">
+                
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>RÉFÉRENCE</label>
+                    <input type="text" id="p-ref" placeholder="Ex: REF-001" required>
+                  </div>
+                  <div class="form-group">
+                    <label>DÉSIGNATION</label>
+                    <input type="text" id="p-designation" placeholder="Nom du produit" required>
+                  </div>
+                  <div class="form-group">
+                    <label>TYPE</label>
+                    <select id="p-type" required>
+                      <option value="ÉCHANTILLONS PR ENREGISTREMENT">ÉCHANTILLONS PR ENREGISTREMENT</option>
+                      <option value="EQUIPEMENT">EQUIPEMENT</option>
+                      <option value="OUTILLAGE">OUTILLAGE</option>
+                      <option value="PIECE DE RECHANGE">PIECE DE RECHANGE</option>
+                      <option value="Accessoire">Accessoire</option>
+                      <option value="Consommable">Consommable</option>
+                      <option value="Demo">Demo</option>
+                      <option value="Licence">Licence</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>CATÉGORIE</label>
+                    <select id="p-categorie" required>
+                      <option value="automatisation pharmacie">automatisation pharmacie</option>
+                      <option value="blocs operatoires/neomatologie/reanimation">blocs operatoires/neomatologie/reanimation</option>
+                      <option value="radiologie">radiologie</option>
+                      <option value="systeme d'information hospitalier">systeme d'information hospitalier</option>
+                      <option value="simulation en sante">simulation en sante</option>
+                      <option value="sterillisation">sterillisation</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>FOURNISSEUR</label>
+                    <select id="p-fournisseur"></select>
+                  </div>
+                  <div class="form-group">
+                    <label>SEUIL D'ALERTE</label>
+                    <input type="number" id="p-seuil" value="5" min="0">
+                  </div>
+                  <div class="form-group">
+                    <label>PRIX UNITAIRE (MAD)</label>
+                    <input type="number" id="p-prix-unit" placeholder="0.00" step="0.01" required>
+                  </div>
+                  <div class="form-group">
+                    <label>PRIX D'ACHAT (MAD)</label>
+                    <input type="number" id="p-prix-achat" placeholder="0.00" step="0.01">
+                  </div>
+
+                  <div class="form-group">
+                    <label>GAMME(S)</label>
+                    <input type="text" id="p-gamme" placeholder="Gamme(s)">
+                  </div>
+                  <div class="form-group">
+                    <label>MARQUE(S)</label>
+                    <input type="text" id="p-marque" placeholder="Marque(s)">
+                  </div>
+                  <div class="form-group">
+                    <label>ORIGINE(S)</label>
+                    <input type="text" id="p-origine" placeholder="Origine(s)">
+                  </div>
+                  <div class="form-group">
+                    <label>MODÈLE(S)</label>
+                    <input type="text" id="p-modele" placeholder="Modèle(s)">
+                  </div>
+
+                  <div class="form-group">
+                    <label>DÉSIGNATION TECHNIQUE</label>
+                    <input type="text" id="p-desig-tech" placeholder="Ex: Spécifications techniques...">
+                  </div>
+                  <div class="form-group">
+                    <label>DÉSIGNATION COMMERCIALE</label>
+                    <input type="text" id="p-desig-comm" placeholder="Ex: Nom commercial public...">
+                  </div>
+
+                  <div class="form-group">
+                    <label>MAGASIN</label>
+                    <select id="p-magasin">
+                      <option value="Central">Magasin Central</option>
+                      <option value="Annexe 1">Annexe 1 - Casablanca</option>
+                      <option value="Régional">Magasin Régional</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>QUANTITÉ STOCK INITIALE</label>
+                    <input type="number" id="p-quantite" value="0" min="0">
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 16px; margin-bottom: 24px;">
+                  <label>MODE DE TRAÇABILITÉ</label>
+                  <div style="display: flex; gap: 24px; margin-top: 8px;">
+                    <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 13px; color: #334155;">
+                      <input type="radio" name="p-tracabilite" value="Sans traçabilité" checked> Sans traçabilité
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 13px; color: #334155;">
+                      <input type="radio" name="p-tracabilite" value="Par lot"> Par lot
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 13px; color: #334155;">
+                      <input type="radio" name="p-tracabilite" value="Par numéro de série"> Par numéro de série
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 24px;">
+                  <label>DESCRIPTION & CARACTÉRISTIQUES (WYSIWYG)</label>
+                  <div class="wysiwyg-toolbar" style="background:#f8fafc; border:1px solid #cbd5e1; border-bottom:none; border-radius:8px 8px 0 0; padding:8px; display:flex; gap:8px;">
+                    <button type="button" onclick="document.execCommand('bold',false,null)" style="background:white; border:1px solid #cbd5e1; padding:4px 8px; border-radius:4px; cursor:pointer;"><b>B</b></button>
+                    <button type="button" onclick="document.execCommand('italic',false,null)" style="background:white; border:1px solid #cbd5e1; padding:4px 8px; border-radius:4px; cursor:pointer;"><i>I</i></button>
+                    <button type="button" onclick="document.execCommand('underline',false,null)" style="background:white; border:1px solid #cbd5e1; padding:4px 8px; border-radius:4px; cursor:pointer;"><u>U</u></button>
+                  </div>
+                  <div id="p-desc-wysiwyg" contenteditable="true" style="min-height: 120px; border: 1px solid #cbd5e1; border-radius: 0 0 8px 8px; padding: 12px; font-size: 13px; outline:none;" placeholder="Saisissez la description du produit ici..."></div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn-secondary" id="btn-reset-prod">Réinitialiser</button>
+                  <button type="submit" class="btn-primary">Sauvegarder le produit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div id="tab-content-prd-import" class="tab-sub-content">
+            <div class="modern-form-card" style="max-width: 800px; margin: 0 auto;">
+              <div class="form-card-header">Assistant d'importation de catalogue (PDF/Excel)</div>
+              
+              <div style="display:flex; justify-content:space-between; margin-bottom:24px;">
+                <div style="flex:1; padding-right:24px;">
+                  <h3 style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:8px;">Étape 1 : Préparation</h3>
+                  <p style="font-size:12px; color:#64748b; margin-bottom:12px;">Téléchargez notre modèle Excel pour vous assurer de la compatibilité des données.</p>
+                  <button class="btn-secondary" style="font-size:12px; padding:8px 12px;">⬇ Télécharger le modèle (.xlsx)</button>
+                </div>
+                <div style="flex:1; border-left:1px solid #e2e8f0; padding-left:24px;">
+                  <h3 style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:8px;">Étape 2 : Téléversement</h3>
+                  <div class="upload-zone" id="import-drop-zone" style="border: 2px dashed #cbd5e1; border-radius: 8px; padding: 30px; text-align: center; cursor: pointer; background: #f8fafc; transition: all 0.2s;">
+                    <svg style="width:32px; height:32px; color:#94a3b8; margin:0 auto 12px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                    <div style="font-size:13px; font-weight:600; color:#334155; margin-bottom:4px;">Glissez votre fichier ici</div>
+                    <div style="font-size:11px; color:#64748b; margin-bottom:12px;">ou cliquez pour parcourir (.xlsx, .csv, .pdf)</div>
+                    <button class="btn-primary" onclick="document.getElementById('import-file-input').click()" style="padding:6px 16px; font-size:12px;">Parcourir</button>
+                    <input type="file" id="import-file-input" accept=".xlsx, .xls, .csv, .pdf" style="display: none;">
+                  </div>
+                </div>
+              </div>
+
+              <div id="import-preview-container" style="display: none; border-top:1px solid #e2e8f0; padding-top:24px;">
+                <h3 style="font-size:14px; font-weight:700; color:#16a34a; margin-bottom:12px;">✓ 5 Produits extraits avec succès</h3>
+                <div class="table-container">
+                  <table class="ao-table">
+                    <thead>
+                      <tr>
+                        <th>Référence</th>
+                        <th>Désignation</th>
+                        <th>Type</th>
+                        <th>Catégorie</th>
+                        <th>Prix unit.</th>
+                      </tr>
+                    </thead>
+                    <tbody id="import-preview-body"></tbody>
+                  </table>
+                </div>
+                <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+                  <button class="btn-primary" id="btn-confirm-import">Valider l'importation</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: RÉSULTATS (DASHBOARD EXACTEMENT CONFORME À L'IMAGE UPLOADÉE) -->
+        <section id="section-resultats" class="content-section">
+          <div class="pane-header">
+            <div class="pane-title-area">
+              <h1>Résultats</h1>
+              <p>Suivez vos performances et analysez vos résultats.</p>
+            </div>
+            
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <input type="text" class="table-select" style="width: 210px; text-align: center; font-weight: 500; background:white;" value="01/01/2026 - 31/07/2026" readonly>
+              <button class="btn-export-hdr">
+                <svg style="width: 15px; height: 15px; margin-right: 6px; fill: none; stroke: currentColor;" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Exporter
+              </button>
+            </div>
+          </div>
+
+          <!-- Menu Horizontal Résultats (EXACT MATCH IMAGE) -->
+          <div class="horizontal-menu">
+            <button class="h-menu-item active" data-tab="res-dashboard">Dashboard</button>
+            <button class="h-menu-item" data-tab="res-perdu">AO perdu</button>
+            <button class="h-menu-item" data-tab="res-gagne">AO gagné</button>
+            <button class="h-menu-item" data-tab="res-performance" id="tab-btn-res-perf">Performance commerciale</button>
+          </div>
+
+          <!-- Dashboard tab (EXACT REPRODUCTION OF IMAGE UPLOADED BY USER) -->
+          <div id="tab-content-res-dashboard" class="tab-sub-content active">
+            
+            <!-- Barre de Filtres du Dashboard (PÉRIODE, CATÉGORIE, PRODUIT, COMMERCIAL) -->
+            <div class="dashboard-filter-bar">
+              <div class="df-group">
+                <label>PÉRIODE</label>
+                <select class="df-select">
+                  <option>Aujourd'hui</option>
+                  <option>7 derniers jours</option>
+                  <option>Ce mois</option>
+                  <option selected>Personnalisée</option>
+                </select>
+              </div>
+              <div class="df-group">
+                <label>CATÉGORIE</label>
+                <select class="df-select">
+                  <option>Toutes les catégories</option>
+                  <option>automatisation pharmacie</option>
+                  <option>blocs operatoires/neomatologie/reanimation</option>
+                  <option>radiologie</option>
+                  <option>systeme d'information hospitalier</option>
+                  <option>simulation en sante</option>
+                  <option>sterillisation</option>
+                </select>
+              </div>
+              <div class="df-group">
+                <label>PRODUIT</label>
+                <select class="df-select">
+                  <option>Tous les produits</option>
+                  <option>Équipements Lourds</option>
+                  <option>Consommables</option>
+                  <option>Instruments Chirurgicaux</option>
+                </select>
+              </div>
+              <div class="df-group">
+                <label>COMMERCIAL</label>
+                <select class="df-select">
+                  <option>Tous les commerciaux</option>
+                  <option>Meriem Abbassi</option>
+                  <option>Tarik Rami</option>
+                  <option>Karim Oufkir</option>
+                </select>
+              </div>
+              <button class="btn-df-filter">Filtrer</button>
+              <button class="btn-df-reset">Réinitialiser</button>
+            </div>
+
+            <!-- Grille de 6 Cartes Statistiques exactement comme l'image -->
+            <div class="dashboard-stat-row-6">
+              
+              <!-- Card 1 -->
+              <div class="img-stat-card">
+                <div class="img-stat-icon icon-blue">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"/></svg>
+                </div>
+                <div class="img-stat-info">
+                  <div class="img-stat-val">128</div>
+                  <div class="img-stat-lbl">APPELS D'OFFRE RÉALISÉS</div>
+                  <div class="img-stat-sub">Total sur la période</div>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="img-stat-card">
+                <div class="img-stat-icon icon-green">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div class="img-stat-info">
+                  <div class="img-stat-val">62</div>
+                  <div class="img-stat-lbl">AO GAGNÉS</div>
+                  <div class="img-stat-sub">48,4% du total</div>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="img-stat-card">
+                <div class="img-stat-icon icon-red">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div class="img-stat-info">
+                  <div class="img-stat-val">66</div>
+                  <div class="img-stat-lbl">AO PERDUS</div>
+                  <div class="img-stat-sub">51,6% du total</div>
+                </div>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="img-stat-card">
+                <div class="img-stat-icon icon-purple">
+                  <span style="font-weight:800; font-size:18px;">$</span>
+                </div>
+                <div class="img-stat-info">
+                  <div class="img-stat-val">6 245 000 MAD</div>
+                  <div class="img-stat-lbl">MONTANT GAGNÉ</div>
+                  <div class="img-stat-sub">Total sur la période</div>
+                </div>
+              </div>
+
+              <!-- Card 5 -->
+              <div class="img-stat-card">
+                <div class="img-stat-icon icon-orange">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div class="img-stat-info">
+                  <div class="img-stat-val">5 320 000 MAD</div>
+                  <div class="img-stat-lbl">MONTANT PERDU</div>
+                  <div class="img-stat-sub">Total sur la période</div>
+                </div>
+              </div>
+
+              <!-- Card 6 -->
+              <div class="img-stat-card">
+                <div class="img-stat-icon icon-slate">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/></svg>
+                </div>
+                <div class="img-stat-info">
+                  <div class="img-stat-val">48%</div>
+                  <div class="img-stat-lbl">TAUX DE RÉUSSITE</div>
+                  <div class="img-stat-sub">Sur la période</div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Grille des Graphiques exactement comme sur l'image -->
+            <div class="img-charts-grid">
+              
+              <!-- Donut Chart Card (Performance globale) -->
+              <div class="chart-card-exact">
+                <h3>Performance globale</h3>
+                <div class="donut-flex-container">
+                  
+                  <!-- Canvas/SVG Donut -->
+                  <div class="svg-donut-wrapper">
+                    <svg viewBox="0 0 100 100" class="donut-svg">
+                      <!-- Base circle (Red/Lost: 51.6%) -->
+                      <circle cx="50" cy="50" r="38" fill="transparent" stroke="#dc2626" stroke-width="18"/>
+                      <!-- Overlay stroke (Green/Won: 48.4%) -->
+                      <circle cx="50" cy="50" r="38" fill="transparent" stroke="#16a34a" stroke-width="18"
+                              stroke-dasharray="115.5 123" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+                      <!-- Inner hole -->
+                      <circle cx="50" cy="50" r="28" fill="#ffffff"/>
+                    </svg>
+                    <div class="donut-center-label">
+                      <span class="d-val">48,4%</span>
+                      <span class="d-lbl">Gagnés</span>
+                    </div>
+                  </div>
+
+                  <!-- Legend -->
+                  <div class="chart-legend-box">
+                    <div class="lg-item">
+                      <span class="lg-sq green-sq"></span>
+                      <span>Gagnés (62)</span>
+                    </div>
+                    <div class="lg-item">
+                      <span class="lg-sq red-sq"></span>
+                      <span>Perdus (66)</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Curved Line Chart Card (Évolution mensuelle) -->
+              <div class="chart-card-exact">
+                <h3>Évolution mensuelle (Montants MAD)</h3>
+                <div style="height: 200px; position: relative; width: 100%; padding-top: 10px;">
+                  <svg viewBox="0 0 500 160" style="width: 100%; height: 100%; overflow: visible;">
+                    <!-- Grille horizontale légère -->
+                    <line x1="20" y1="30" x2="480" y2="30" stroke="#f1f5f9" stroke-width="1"/>
+                    <line x1="20" y1="70" x2="480" y2="70" stroke="#f1f5f9" stroke-width="1"/>
+                    <line x1="20" y1="110" x2="480" y2="110" stroke="#f1f5f9" stroke-width="1"/>
+
+                    <!-- Courbe Verte (Gagnés) -->
+                    <path d="M 30 130 C 90 90, 140 60, 200 80 C 260 100, 320 30, 400 20 C 440 15, 460 70, 470 110" 
+                          fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>
+                    
+                    <!-- Points Verts -->
+                    <circle cx="30" cy="130" r="4.5" fill="#16a34a"/>
+                    <circle cx="170" cy="72" r="4.5" fill="#16a34a"/>
+                    <circle cx="250" cy="85" r="4.5" fill="#16a34a"/>
+                    <circle cx="390" cy="22" r="4.5" fill="#16a34a"/>
+                    <circle cx="470" cy="110" r="4.5" fill="#16a34a"/>
+
+                    <!-- Courbe Rouge (Perdus) -->
+                    <path d="M 30 145 C 90 120, 140 100, 200 115 C 260 130, 320 85, 400 65 C 440 55, 460 100, 470 135" 
+                          fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+
+                    <!-- Points Rouges -->
+                    <circle cx="30" cy="145" r="4.5" fill="#dc2626"/>
+                    <circle cx="170" cy="105" r="4.5" fill="#dc2626"/>
+                    <circle cx="250" cy="118" r="4.5" fill="#dc2626"/>
+                    <circle cx="390" cy="65" r="4.5" fill="#dc2626"/>
+                    <circle cx="470" cy="135" r="4.5" fill="#dc2626"/>
+                  </svg>
+
+                  <!-- Axes X Mois -->
+                  <div style="display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-top: 4px; padding: 0 10px;">
+                    <span>Jan</span>
+                    <span>Fév</span>
+                    <span>Mar</span>
+                    <span>Avr</span>
+                    <span>Mai</span>
+                    <span>Juin</span>
+                    <span>Juil</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Sous-section AO perdu -->
+          <div id="tab-content-res-perdu" class="tab-sub-content">
+            <div class="table-container">
+              <div class="table-header-info" style="color: var(--danger-color);">
+                Marchés Perdus — Saisie et sélection de la solution proposée
+              </div>
+              <table class="ao-table">
+                <thead>
+                  <tr>
+                    <th style="width: 120px;">Référence AO</th>
+                    <th>Objet / Marché</th>
+                    <th>Raison de la perte</th>
+                    <th>Concurrent gagnant</th>
+                    <th style="width: 360px;">Solution proposée (Autocomplete + Mot personnalisé)</th>
+                  </tr>
+                </thead>
+                <tbody id="lost-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sous-section AO gagné -->
+          <div id="tab-content-res-gagne" class="tab-sub-content">
+            <div class="table-container">
+              <div class="table-header-info" style="color: var(--success-color);">
+                Marchés Gagnés
+              </div>
+              <table class="ao-table">
+                <thead>
+                  <tr>
+                    <th style="width: 120px;">Référence AO</th>
+                    <th>Objet / Marché</th>
+                    <th>Montant gagné</th>
+                    <th style="width: 280px;">Solution proposée</th>
+                    <th style="width: 320px;">Proposition d'amélioration</th>
+                  </tr>
+                </thead>
+                <tbody id="won-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sous-section Performance commerciale -->
+          <div id="tab-content-res-performance" class="tab-sub-content">
+            <div id="perf-lock-screen" class="admin-lock-screen">
+              <h3>Zone Sécurisée Administrateur</h3>
+              <p>Veuillez saisir votre mot de passe d'administrateur.</p>
+              <form id="perf-auth-form">
+                <input type="password" id="perf-admin-password" placeholder="Mot de passe administrateur" required>
+                <button type="submit" class="btn-unlock">Déverrouiller</button>
+              </form>
+            </div>
+
+            <div id="perf-data-container" class="table-container" style="display: none;">
+              <table class="ao-table">
+                <thead>
+                  <tr>
+                    <th>Commercial</th>
+                    <th>AO réalisés</th>
+                    <th>Gagnés</th>
+                    <th>Perdus</th>
+                    <th>Montant gagné</th>
+                    <th>Taux de réussite</th>
+                  </tr>
+                </thead>
+                <tbody id="performance-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: ACHATS / VENTES -->
+        <section id="section-achats-ventes" class="content-section">
+          <div class="pane-header">
+            <div class="pane-title-area">
+              <h1>Gestion des Achats, Ventes & Livraisons</h1>
+              <p>Suivi complet des commandes fournisseurs, facturation clients et réceptions</p>
+            </div>
+          </div>
+
+          <div class="horizontal-menu">
+            <button class="h-menu-item active" data-tab="ach-list">Tout listes achats</button>
+            <button class="h-menu-item" data-tab="ach-add" id="tab-btn-ach-add">+ Ajouter Achat</button>
+            <button class="h-menu-item" data-tab="vte-list">Tout listes de ventes</button>
+            <button class="h-menu-item" data-tab="vte-add">+ Ajouter Vente</button>
+            <button class="h-menu-item" data-tab="liv-list">Livraison</button>
+          </div>
+
+          <div id="tab-content-ach-list" class="tab-sub-content active">
+            <div class="table-container">
+              <table class="ao-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Référence</th>
+                    <th>Fournisseur</th>
+                    <th>Articles inclus</th>
+                    <th>Impôt (TVA)</th>
+                    <th>Total</th>
+                    <th>Payé</th>
+                    <th>Créé par</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="achats-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-content-ach-add" class="tab-sub-content">
+            <div class="modern-form-card" style="max-width: 900px; margin: 0 auto;">
+              <div class="form-card-header" style="display:flex; justify-content:space-between; align-items:center;">
+                <span>Ajouter un Nouvel Achat</span>
+                <a href="#" id="link-goto-achats-list" style="color: #0284c7; text-decoration: none; font-size: 13px; font-weight: 600;">← Retour à la liste</a>
+              </div>
+
+              <form id="full-achat-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>DATE D'ACHAT</label>
+                    <input type="date" id="ach-date" value="2026-07-23" required>
+                  </div>
+                  <div class="form-group">
+                    <label>RÉFÉRENCE DE FACTURE / BON DE COMMANDE</label>
+                    <input type="text" id="ach-ref" placeholder="Ex: ACH-2026-001" required>
+                  </div>
+                  <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                      <label style="margin:0;">FOURNISSEUR</label>
+                      <a href="#" id="link-add-supplier-shortcut" style="font-size: 11px; color: #0284c7; text-decoration: none; font-weight: 600;">+ Nouveau</a>
+                    </div>
+                    <select id="ach-fournisseur"></select>
+                  </div>
+                  <div class="form-group">
+                    <label>PIÈCE JOINTE (FACTURE PDF)</label>
+                    <div class="upload-zone" style="padding: 10px; border: 1px dashed #cbd5e1; border-radius: 8px; text-align: center; cursor: pointer; background: #f8fafc;" onclick="document.getElementById('ach-file-input').click()">
+                      <span id="ach-file-name" style="font-size: 12px; color: #64748b; font-weight: 500;">Cliquez pour parcourir...</span>
+                      <input type="file" id="ach-file-input" style="display:none;">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 24px; margin-bottom: 24px;">
+                  <label>SCAN CODE-BARRES OU RECHERCHE RAPIDE</label>
+                  <div style="display: flex; gap: 12px; align-items: center; margin-top: 4px;">
+                    <input type="text" id="ach-barcode-input" placeholder="Scannez le code-barres du produit ou saisissez son nom..." style="flex: 1;">
+                    <button type="button" class="btn-primary" id="btn-add-product-to-achat" style="padding: 10px 16px;">+ Ajouter</button>
+                    <button type="button" class="btn-secondary" id="btn-scan-barcode" style="padding: 10px; display: flex; align-items: center; justify-content: center;">
+                      <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="ach-products-alert" style="background: #fef9c3; border: 1px solid #fde047; color: #a16207; padding: 12px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; margin-bottom: 24px;">
+                  ⚠ Veuillez ajouter au moins un produit pour valider cet achat.
+                </div>
+
+                <div id="ach-selected-products-table" style="display: none; margin-bottom: 24px;">
+                  <div class="table-container">
+                    <table class="ao-table" style="font-size: 13px;">
+                      <thead>
+                        <tr>
+                          <th>Produit</th>
+                          <th>Quantité</th>
+                          <th>Prix unit. (MAD)</th>
+                          <th>Total (MAD)</th>
+                          <th style="width: 80px; text-align: center;">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="ach-items-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                  <div class="form-group" style="margin-bottom: 24px;">
+                    <label>DÉTAILS SUPPLÉMENTAIRES</label>
+                    <textarea id="ach-details" rows="3" style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:12px; font-size:13px;"></textarea>
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="btn-reset-achat">Réinitialiser</button>
+                    <button type="submit" class="btn-primary">Enregistrer l'Achat</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          <div id="tab-content-vte-list" class="tab-sub-content">
+            <div class="table-container">
+              <table class="ao-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Référence</th>
+                    <th>Clients</th>
+                    <th>Articles</th>
+                    <th>Impôt (TVA)</th>
+                    <th>Total</th>
+                    <th>Payé</th>
+                    <th>Créé par</th>
+                    <th>Actions</th>
+                    <th>Livraison</th>
+                  </tr>
+                </thead>
+                <tbody id="ventes-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-content-vte-add" class="tab-sub-content">
+            <div class="modern-form-card" style="max-width: 700px;">
+              <div class="form-card-header">Enregistrer une Nouvelle Vente Client</div>
+              <form id="full-vente-form">
+                <div class="form-grid" style="margin-bottom: 14px;">
+                  <div class="form-group">
+                    <label>DATE DE LA VENTE</label>
+                    <input type="date" id="vte-date" value="2026-07-23" required>
+                  </div>
+                  <div class="form-group">
+                    <label>RÉFÉRENCE VENTE</label>
+                    <input type="text" id="vte-ref" placeholder="ex: VTE-REF-9903" required>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 14px;">
+                  <label>CLIENT / ÉTABLISSEMENT</label>
+                  <input type="text" id="vte-client" placeholder="ex: CHU Ibn Rochd..." required>
+                </div>
+                <div class="form-group" style="margin-bottom: 14px;">
+                  <label>ARTICLES / PRODUITS VENDUS</label>
+                  <input type="text" id="vte-articles" placeholder="ex: Respirateur de Réanimation (x1)..." required>
+                </div>
+                <div class="form-grid" style="margin-bottom: 18px;">
+                  <div class="form-group">
+                    <label>MONTANT TOTAL (MAD)</label>
+                    <input type="text" id="vte-total" placeholder="ex: 250 000 MAD" required>
+                  </div>
+                  <div class="form-group">
+                    <label>STATUT PAIEMENT</label>
+                    <select id="vte-paye">
+                      <option value="Oui">Oui (Réglé)</option>
+                      <option value="En attente">En attente</option>
+                      <option value="Acompte">Acompte versé</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary">Enregistrer la Vente</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div id="tab-content-liv-list" class="tab-sub-content">
+            <div class="table-container">
+              <div class="table-header-info">Suivi des Bon de Livraisons et Réceptions Clients</div>
+              <table class="ao-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Référence</th>
+                    <th>Client</th>
+                    <th>Adresse de livraison</th>
+                    <th>Livré à</th>
+                    <th>Livré par</th>
+                    <th>Reçu par</th>
+                  </tr>
+                </thead>
+                <tbody id="livraisons-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: STOCK -->
+        <section id="section-stock" class="content-section">
+          <div class="pane-header">
+            <div class="pane-title-area">
+              <h1>Suivi des Stocks & Inventaire</h1>
+              <p>État des stocks de matériel médical, consommables et alertes de réapprovisionnement</p>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="ao-table">
+              <thead>
+                <tr>
+                  <th>Référence</th>
+                  <th>Produit / Désignation</th>
+                  <th>Catégorie</th>
+                  <th>Magasin d'affectation</th>
+                  <th>Quantité en stock</th>
+                  <th>Seuil d'alerte</th>
+                  <th>Statut du stock</th>
+                </tr>
+              </thead>
+              <tbody id="stock-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 8: PARAMÈTRES -->
+        <section id="section-parametres" class="content-section">
+          <div class="pane-header">
+            <div class="pane-title-area">
+              <h1>Paramètres & Configuration Globale</h1>
+              <p>Gérez les préférences du système, les accès utilisateurs et les configurations métier.</p>
+            </div>
+            <button class="btn-primary" style="padding: 10px 20px;">Enregistrer toutes les modifications</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 250px 1fr; gap: 32px; align-items: start;">
+            <!-- Menu latéral de paramètres -->
+            <div style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px;">
+              <button class="h-menu-item active" style="text-align: left; padding: 12px; width: 100%; border-radius: 8px;">Général & Localisation</button>
+              <button class="h-menu-item" style="text-align: left; padding: 12px; width: 100%; border-radius: 8px; border:none; background:transparent;">Gestion des Utilisateurs</button>
+              <button class="h-menu-item" style="text-align: left; padding: 12px; width: 100%; border-radius: 8px; border:none; background:transparent;">Achats & Ventes</button>
+              <button class="h-menu-item" style="text-align: left; padding: 12px; width: 100%; border-radius: 8px; border:none; background:transparent;">Stocks & Produits</button>
+              <button class="h-menu-item" style="text-align: left; padding: 12px; width: 100%; border-radius: 8px; border:none; background:transparent;">Résultats & Scraper</button>
+            </div>
+
+            <!-- Contenu des paramètres -->
+            <div class="modern-form-card" style="margin:0;">
+              
+              <!-- Groupe 1: Général -->
+              <div style="margin-bottom: 32px;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 20px;">Général, Langue & Localisation</h3>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>LANGUE DE L'INTERFACE</label>
+                    <select>
+                      <option>Français (FR)</option>
+                      <option>Arabe (AR)</option>
+                      <option>Anglais (EN)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>FUSEAU HORAIRE</label>
+                    <select>
+                      <option>Afrique/Casablanca (GMT+1)</option>
+                      <option>Europe/Paris (GMT+2)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>DEVISE PAR DÉFAUT</label>
+                    <select>
+                      <option>Dirham Marocain (MAD)</option>
+                      <option>Euro (€)</option>
+                      <option>Dollar US ($)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>FORMAT DE DATE</label>
+                    <select>
+                      <option>JJ/MM/AAAA</option>
+                      <option>MM/JJ/AAAA</option>
+                      <option>AAAA-MM-JJ</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Groupe 2: Entreprise -->
+              <div style="margin-bottom: 32px;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 20px;">Détails de l'Entreprise</h3>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>NOM DE L'ENTREPRISE</label>
+                    <input type="text" value="Medical Health Solutions (MHS)">
+                  </div>
+                  <div class="form-group">
+                    <label>ADRESSE PRINCIPALE</label>
+                    <input type="text" value="Casablanca, Maroc">
+                  </div>
+                  <div class="form-group">
+                    <label>NUMÉRO DE RC</label>
+                    <input type="text" placeholder="Saisir le RC...">
+                  </div>
+                  <div class="form-group">
+                    <label>IDENTIFIANT FISCAL (IF)</label>
+                    <input type="text" placeholder="Saisir l'IF...">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Groupe 3: Achats et Stocks -->
+              <div style="margin-bottom: 32px;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 20px;">Configuration Achats, Stocks & Produits</h3>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>SEUIL D'ALERTE STOCK PAR DÉFAUT</label>
+                    <input type="number" value="5">
+                  </div>
+                  <div class="form-group">
+                    <label>MÉTHODE DE VALORISATION DES STOCKS</label>
+                    <select>
+                      <option>CUMP (Coût Unitaire Moyen Pondéré)</option>
+                      <option>FIFO (Premier Entré, Premier Sorti)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>PREFIXE RÉFÉRENCE PRODUIT</label>
+                    <input type="text" value="PRD-">
+                  </div>
+                  <div class="form-group">
+                    <label>TAUX DE TVA PAR DÉFAUT (%)</label>
+                    <input type="number" value="20">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Groupe 4: Scraper AI -->
+              <div>
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 20px;">Scraper & Filtres IA (Appels d'Offres)</h3>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>FRÉQUENCE DE SCRAPING (marchespublics.gov.ma)</label>
+                    <select>
+                      <option>Toutes les heures</option>
+                      <option>Deux fois par jour</option>
+                      <option selected>Une fois par jour</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>SEUIL DE PERTINENCE IA (%)</label>
+                    <input type="number" value="60" min="0" max="100">
+                  </div>
+                  <div class="form-group" style="grid-column: span 2;">
+                    <label>MOTS CLÉS CIBLES (Séparés par des virgules)</label>
+                    <input type="text" value="matériel médical, consommables médicaux, scanner, radiologie, stérilisation, réanimation">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        <!-- SECTION: CATALOGUE MHS -->
+        <section id="section-catalogue-mhs" class="content-section">
+          <div class="pane-header">
+            <div class="pane-title-area">
+              <h1>📦 Catalogue Équipements & Brochures MHS</h1>
+              <p>Base de connaissances produits indexée pour le RAG et le matching d'appels d'offres</p>
+            </div>
+            <button class="btn-primary" onclick="openModal('add-product-modal')">+ Ajouter un Équipement</button>
+          </div>
+
+          <div class="table-container" style="margin-top: 16px;">
+            <table class="ao-table" id="mhs-catalog-table">
+              <thead>
+                <tr>
+                  <th>Catégorie</th>
+                  <th>Marque</th>
+                  <th>Modèle</th>
+                  <th>Brochure Indexée</th>
+                  <th>Spécifications Clés</th>
+                </tr>
+              </thead>
+              <tbody id="mhs-catalog-tbody">
+                <!-- Dynamic products -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION: MÉMOIRE IA -->
+        <section id="section-memoire-ia" class="content-section">
+          <div class="pane-header">
+            <div class="pane-title-area">
+              <h1>🧠 Mémoire & Apprentissage Continu MHS</h1>
+              <p>Historique des clauses techniques validées et corrigées par les ingénieurs biomédicaux MHS (Few-Shot Context RAG)</p>
+            </div>
+          </div>
+
+          <div class="memory-global-list" id="global-memory-list" style="margin-top: 16px;">
+            <!-- Dynamic global memory entries -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL DE CONNEXION -->
+  <div id="login-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content login-modal">
+      <div class="modal-header">
+        <h2>Se connecter à MHS</h2>
+        <button class="btn-close-modal" onclick="document.getElementById('login-modal').style.display='none'">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="login-form">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label>Email Professionnel</label>
+            <input type="email" id="login-email" placeholder="contact@mhs.ma" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 24px;">
+            <label>Mot de passe</label>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;">Connexion</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT CLAUSE -->
+  <div id="edit-clause-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content" style="max-width: 600px;">
+      <div class="modal-header">
+        <h2>✍️ Validation / Correction d'une Clause CPS</h2>
+        <button class="btn-close-modal" onclick="closeModal('edit-clause-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-clause-form">
+          <input type="hidden" id="edit-clause-id">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label>Article & Titre :</label>
+            <input type="text" id="edit-clause-title" readonly style="background: #f1f5f9;">
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label>Exigence du Client (CPS) :</label>
+            <textarea id="edit-clause-req" readonly style="background: #f1f5f9; height: 70px;"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="edit-clause-status">Évaluation de Conformité :</label>
+            <select id="edit-clause-status">
+              <option value="Conforme">✓ Conforme</option>
+              <option value="Non-conforme">⚠ Non-conforme</option>
+              <option value="Incomplet">❓ Incomplet / Réserve</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label for="edit-clause-correction">Correction / Précision de l'Ingénieur Biomédical :</label>
+            <textarea id="edit-clause-correction" style="height: 80px;" placeholder="Saisissez votre correction ou précision technique..."></textarea>
+            <small class="text-muted" style="display: block; margin-top: 4px;">Cette correction sera enregistrée dans la mémoire de l'Agent IA pour les futurs appels d'offres.</small>
+          </div>
+          <div style="display: flex; gap: 12px; justify-content: flex-end;">
+            <button type="button" class="btn-secondary" onclick="closeModal('edit-clause-modal')">Annuler</button>
+            <button type="submit" class="btn-primary" style="background: #16a34a;">Enregistrer & Enseigner à l'IA</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ADD PRODUCT -->
+  <div id="add-product-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2>📦 Ajouter un Équipement au Catalogue MHS</h2>
+        <button class="btn-close-modal" onclick="closeModal('add-product-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="add-product-form">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="prod-category">Catégorie :</label>
+            <select id="prod-category" required>
+              <option value="IRM">IRM</option>
+              <option value="Scanner">Scanner TDM</option>
+              <option value="Échographe">Échographe</option>
+              <option value="Moniteur">Moniteur de surveillance</option>
+              <option value="Consommables">Consommables & Dispositifs</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="prod-brand">Marque / Fabricant :</label>
+            <input type="text" id="prod-brand" placeholder="Ex: Philips, GE, Siemens, Mindray" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="prod-model">Nom du Modèle :</label>
+            <input type="text" id="prod-model" placeholder="Ex: MR 5300 1.5T" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="prod-brochure">Nom du fichier Brochure PDF :</label>
+            <input type="text" id="prod-brochure" placeholder="Ex: Brochure_MR5300.pdf">
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label for="prod-specs">Spécifications techniques (JSON ou Texte) :</label>
+            <textarea id="prod-specs" placeholder='{"Champ magnétique": "1.5T", "Gradients": "45 mT/m"}' required></textarea>
+          </div>
+          <div style="display: flex; gap: 12px; justify-content: flex-end;">
+            <button type="button" class="btn-secondary" onclick="closeModal('add-product-modal')">Annuler</button>
+            <button type="submit" class="btn-primary">Ajouter au catalogue</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

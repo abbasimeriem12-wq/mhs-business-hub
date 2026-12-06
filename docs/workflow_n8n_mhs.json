@@ -1,0 +1,296 @@
+{
+  "name": "MHS Business Hub – Veille AO automatisée",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "n1",
+      "name": "Chaque matin 07:00 (lun-ven)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "n2",
+      "name": "Lancement manuel (test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-0",
+              "name": "apiUrl",
+              "value": "http://localhost:5000",
+              "type": "string"
+            },
+            {
+              "id": "cfg-1",
+              "name": "ollamaUrl",
+              "value": "http://localhost:11434",
+              "type": "string"
+            },
+            {
+              "id": "cfg-2",
+              "name": "ollamaModel",
+              "value": "qwen2.5:7b",
+              "type": "string"
+            },
+            {
+              "id": "cfg-3",
+              "name": "destinataire",
+              "value": "commercial@exemple.ma",
+              "type": "string"
+            },
+            {
+              "id": "cfg-4",
+              "name": "seuilScore",
+              "value": "80",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "n3",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        100
+      ],
+      "notes": "Modifiez ici les URL, le modèle, le seuil et le destinataire. Si n8n tourne dans Docker, remplacez localhost par host.docker.internal."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.apiUrl }}/api/sync",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "n4",
+      "name": "Synchroniser le portail (POST /api/sync)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.count }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n5",
+      "name": "Nouveaux AO ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        780,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Hypothèse : /api/sync renvoie {success, count, items:[...]} (voir app_api.py).\n// Les noms de champs de chaque AO peuvent différer : adaptez-les ci-dessous.\nconst cfg = $('Config').first().json;\nconst seuil = Number(cfg.seuilScore);\nconst items = $input.first().json.items || [];\nreturn items\n  .map(t => ({\n    objet: t.objet || t.title || t.object || t.titre || 'AO sans titre',\n    maitre: t.maitre_ouvrage || t.buyer || t.maitre || '',\n    score: Number(t.score ?? t.compatibility ?? 0),\n    priorite: t.priorite || t.priority || '',\n    commercial: t.commercial || t.assigned_commercial || t.assigned_to || '',\n    date_limite: t.date_limite || t.deadline || ''\n  }))\n  .filter(t => t.score >= seuil)\n  .map(t => ({ json: t }));"
+      },
+      "id": "n6",
+      "name": "Garder les AO à forte priorité",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.ollamaUrl }}/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $('Config').first().json.ollamaModel, stream: false, prompt: 'Tu es l’assistant commercial de MHS (distribution de dispositifs médicaux au Maroc). Résume en 3 lignes cet appel d’offres et indique pourquoi il est pertinent. N’invente aucune information.\\nObjet : ' + $json.objet + '\\nMaître d’ouvrage : ' + $json.maitre + '\\nScore de compatibilité : ' + $json.score + '\\nDate limite : ' + $json.date_limite }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "n7",
+      "name": "Résumé par Ollama (IA locale)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1300,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "mhs-veille@exemple.ma",
+        "toEmail": "={{ $('Config').first().json.destinataire }}",
+        "subject": "={{ '[MHS] AO prioritaire : ' + $('Garder les AO à forte priorité').item.json.objet }}",
+        "emailFormat": "text",
+        "text": "={{ 'Score : ' + $('Garder les AO à forte priorité').item.json.score + '\\nCommercial affecté : ' + $('Garder les AO à forte priorité').item.json.commercial + '\\n\\n' + $json.response }}",
+        "options": {}
+      },
+      "id": "n8",
+      "name": "Envoyer l’e-mail de synthèse",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1560,
+        0
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "A_CONFIGURER",
+          "name": "SMTP MHS"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "n9",
+      "name": "Aucun nouvel AO",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "Chaque matin 07:00 (lun-ven)": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lancement manuel (test)": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Synchroniser le portail (POST /api/sync)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synchroniser le portail (POST /api/sync)": {
+      "main": [
+        [
+          {
+            "node": "Nouveaux AO ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nouveaux AO ?": {
+      "main": [
+        [
+          {
+            "node": "Garder les AO à forte priorité",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Aucun nouvel AO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Garder les AO à forte priorité": {
+      "main": [
+        [
+          {
+            "node": "Résumé par Ollama (IA locale)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Résumé par Ollama (IA locale)": {
+      "main": [
+        [
+          {
+            "node": "Envoyer l’e-mail de synthèse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [],
+  "meta": {
+    "description": "Orchestration de l'application MHS Business Hub : sync du portail, filtre par score, résumé IA local (Ollama), e-mail."
+  }
+}

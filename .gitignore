@@ -1,0 +1,38 @@
+﻿# Secrets - ne jamais committer
+.env
+*.env
+config-mhs/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Base de données locale
+*.db
+*.sqlite3
+
+# Logs
+*.log
+last_run.txt
+
+# Résultats du scraper
+resultats*.html
+resultats*.png
+
+# Données réelles, volumineuses ou confidentielles
+dossiers/
+debug_screenshots/
+*.zip
+# Données générées / sorties de test
+data/pdf_exports/
+test_out.txt
+
+# Facultatif, selon votre décision
+data/validated_knowledge/
+data/brochures/

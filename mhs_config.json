@@ -1,0 +1,109 @@
+{
+  "_comment": "Fichier de configuration global MHS Veille AO — Modifiez ce fichier sans toucher au code source.",
+
+  "contact_dce": {
+    "_comment": "Coordonnées utilisées pour remplir le formulaire de téléchargement des DCE",
+    "nom":    "ABBASI",
+    "prenom": "MERIEM",
+    "email":  "",
+    "dossier_local": "dossiers"
+  },
+
+  "portails": [
+    {
+      "nom": "Marchés Publics Maroc",
+      "actif": true,
+      "url": "https://www.marchespublics.gov.ma",
+      "search_path": "/index.php?page=entreprise.EntrepriseAdvancedSearch&searchAnnCons",
+      "port": 443,
+      "ssl": true,
+      "certificat": "",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
+      "timeout_navigation": 60000,
+      "timeout_selector": 30000,
+      "selecteurs": {
+        "champ_mot_cle": "#ctl0_CONTENU_PAGE_AdvancedSearch_keywordSearch",
+        "bouton_recherche": "#ctl0_CONTENU_PAGE_AdvancedSearch_lancerRecherche",
+        "tableau_resultats": "table.table-results tbody tr",
+        "btn_page_suivante": "a.next, a[title*='Suivante'], a[id*='suivante'], a:has-text('Suivant')",
+        "reference": "span.ref",
+        "objet": "div[id*='panelBlocObjet']",
+        "acheteur": "div[id*='panelBlocDenomination']",
+        "date_limite": "td[headers='cons_dateEnd']",
+        "date_publication": "td[headers='cons_ref']",
+        "lieu": "td[headers='cons_lieuExe']"
+      }
+    }
+  ],
+
+  "scraper": {
+    "frequence_heures": 12,
+    "limite_resultats": 50,
+    "headless": true,
+    "dossier_captures": "debug_screenshots",
+    "dossier_pieces_jointes": "attachments",
+    "pause_entre_recherches_ms": 2000,
+    "mots_cles": [
+      "scanner",
+      "IRM",
+      "radiologie",
+      "échographe",
+      "stérilisation",
+      "biomédical",
+      "laboratoire",
+      "hôpital",
+      "imagerie médicale",
+      "matériel médical"
+    ],
+    "filtrage_medical": [
+      "scanner",
+      "radiologie",
+      "hôpital",
+      "laboratoire",
+      "biomédical",
+      "échographe",
+      "irm",
+      "stérilisation",
+      "médical",
+      "clinique",
+      "chirurgie",
+      "pharmacie",
+      "bloc opératoire",
+      "réanimation",
+      "consommable",
+      "dispositif médical",
+      "imagerie"
+    ]
+  },
+
+  "base_de_donnees": {
+    "type": "sqlite",
+    "fichier": "mhs_database.db",
+    "contrainte_unique_id": true
+  },
+
+  "nlp": {
+    "seuil_pertinence_eleve": 80,
+    "seuil_pertinence_moyen": 60
+  },
+
+  "entreprise": {
+    "nom": "Medical Health Solutions (MHS)",
+    "adresse": "Casablanca, Maroc",
+    "devise": "MAD",
+    "langue": "fr",
+    "format_date": "%d/%m/%Y",
+    "taux_tva": 20,
+    "seuil_alerte_stock": 5,
+    "prefixe_ref_produit": "PRD-"
+  },
+
+  "notifications": {
+    "email_actif": false,
+    "smtp_host": "",
+    "smtp_port": 587,
+    "smtp_ssl": true,
+    "email_expediteur": "",
+    "email_destinataire": ""
+  }
+}
